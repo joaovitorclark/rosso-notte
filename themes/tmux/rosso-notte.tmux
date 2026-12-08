@@ -1,5 +1,18 @@
 # Rosso Notte 0.1.0 — tmux theme. Generated from palette.toml; do not edit.
 # Use: `source-file ~/.config/tmux/rosso-notte.tmux` in ~/.tmux.conf, in place of a theme plugin.
+# Colors are also exported as @rosso_* options, so your own status segments can use them:
+#   set -g status-right "#[fg=#{@rosso_muted}]cpu #[fg=#{@rosso_fg}]#{cpu_percentage} "
+set -g @rosso_bg "#151515"
+set -g @rosso_surface "#222222"
+set -g @rosso_fg "#EAE4D9"
+set -g @rosso_muted "#8E8A85"
+set -g @rosso_subtle "#5E5A55"
+set -g @rosso_accent "#E26060"
+set -g @rosso_command "#D9A05B"
+set -g @rosso_success "#8FAF85"
+set -g @rosso_warning "#E5C580"
+set -g @rosso_info "#79B5AC"
+set -g @rosso_error "#E26060"
 set -g status-style "bg=#222222,fg=#8E8A85"
 set -g status-left "#[bg=#E26060,fg=#151515,bold] #S #[bg=#222222,fg=#8E8A85] "
 set -g status-left-length 30

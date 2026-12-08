@@ -90,7 +90,7 @@ Then use Preferences → Color Theme. Revert: delete the links. On Windows the f
 
 **Starship, tmux, lazygit.** These tools read one config file that you already own, so they get fragments. Each fragment's header says where its lines go:
 - Starship: merge the `palette` line and the `[palettes.rosso_notte]` table into `~/.config/starship.toml`.
-- tmux: add `source-file /path/to/rosso-notte.tmux` to your tmux config.
+- tmux: add `source-file /path/to/rosso-notte.tmux` to your tmux config. It also sets `@rosso_*` color options, so your own status segments can use `#[fg=#{@rosso_muted}]` and need no hex values.
 - lazygit: merge the `gui.theme` block into your lazygit `config.yml`.
 
 Revert by removing what you added.
