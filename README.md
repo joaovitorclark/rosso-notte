@@ -121,10 +121,11 @@ To update, change the tag and run `chezmoi apply`.
 - Every SQL role, in every variant, is at least 4.5:1.
 - Every ANSI foreground slot is at least 4.5:1 on the background.
 - ANSI blue and cyan are at least 30° apart in hue. They are 42° apart now.
+- Code roles that sit side by side stay apart (25° of hue or 1.6:1 of brightness). That is why constants are purple: next to amber keywords, yellow blurred.
 
 Two exceptions are reported but not enforced:
 
-- **Text on the selection color** drops to about 3.7:1. It is on screen only while text is selected.
+- **Text on the selection color** drops to about 4.1:1 for comments and red. The selection is kept subtle (1.29:1 against the background); a darker one would disappear.
 - **Red and green** have nearly the same luminance (1.42:1 between them). Color alone cannot tell success from error for color-blind readers, so the configs this repo controls add symbols: ✓/✗ in Starship, and +/- in diffs.
 
 ## Limitations

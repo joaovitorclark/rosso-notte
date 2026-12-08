@@ -15,7 +15,7 @@
     "--secondary-foreground": "#EAE4D9",
     "--muted": "#222222",
     "--muted-foreground": "#8E8A85",
-    "--accent": "#39312C",
+    "--accent": "#2F2A27",
     "--accent-foreground": "#EAE4D9",
     "--border": "#2E2B28",
     "--input": "#2E2B28",
@@ -29,13 +29,13 @@
     "--sidebar-foreground": "#EAE4D9",
     "--sidebar-primary": "#E26060",
     "--sidebar-primary-foreground": "#151515",
-    "--sidebar-accent": "#39312C",
+    "--sidebar-accent": "#2F2A27",
     "--sidebar-accent-foreground": "#EAE4D9",
     "--sidebar-border": "#2E2B28",
     "--worktree-sidebar": "#101010",
     "--worktree-sidebar-foreground": "#EAE4D9",
     "--worktree-sidebar-accent": "#222222",
-    "--worktree-sidebar-active": "#39312C",
+    "--worktree-sidebar-active": "#2F2A27",
     "--worktree-sidebar-active-border": "#E26060",
     "--worktree-sidebar-border": "#2E2B28",
     "--host-badge": "#222222",
@@ -53,10 +53,10 @@
     "--chat-inline-code-foreground": "#D9A05B",
     "--chat-inline-code-border": "transparent",
     "--chat-code-block": "#101010",
-    "--chat-selection": "#39312C",
+    "--chat-selection": "#2F2A27",
     "--chat-selection-foreground": "#EAE4D9",
     "--text-link": "#79B5AC",
-    "--editor-selection": "#39312C",
+    "--editor-selection": "#2F2A27",
     "--diff-added": "#8FAF85",
     "--diff-removed": "#E26060",
     "--git-decoration-added": "#8FAF85",
@@ -64,7 +64,7 @@
     "--git-decoration-deleted": "#E26060",
     "--git-decoration-renamed": "#79B5AC",
     "--git-decoration-untracked": "#B4CF9E",
-    "--git-decoration-copied": "#C29DBB",
+    "--git-decoration-copied": "#7F9DB5",
     "--git-decoration-ignored": "#5E5A55"
   },
   "tokenColors": [
@@ -136,7 +136,7 @@
         "string.regexp"
       ],
       "settings": {
-        "foreground": "#C29DBB"
+        "foreground": "#7F9DB5"
       }
     },
     {
@@ -145,7 +145,7 @@
         "constant.numeric"
       ],
       "settings": {
-        "foreground": "#E5C580"
+        "foreground": "#C29DBB"
       }
     },
     {
@@ -157,7 +157,7 @@
         "constant.language"
       ],
       "settings": {
-        "foreground": "#E5C580"
+        "foreground": "#C29DBB"
       }
     },
     {
@@ -194,7 +194,7 @@
         "variable.parameter.function.language.special"
       ],
       "settings": {
-        "foreground": "#C29DBB",
+        "foreground": "#7F9DB5",
         "fontStyle": "italic"
       }
     },
@@ -206,7 +206,7 @@
         "punctuation.decorator"
       ],
       "settings": {
-        "foreground": "#C29DBB"
+        "foreground": "#7F9DB5"
       }
     },
     {
@@ -248,7 +248,7 @@
         "punctuation.definition.variable.shell"
       ],
       "settings": {
-        "foreground": "#C29DBB"
+        "foreground": "#7F9DB5"
       }
     },
     {
@@ -308,7 +308,7 @@
         "meta.embedded.block.jinja punctuation"
       ],
       "settings": {
-        "foreground": "#C29DBB"
+        "foreground": "#7F9DB5"
       }
     },
     {

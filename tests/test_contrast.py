@@ -41,3 +41,11 @@ def test_ansi_foreground_slots_are_legible():
         if slot == "black":
             continue
         assert contrast.ratio(a[slot], bg) >= 4.5, slot
+
+
+@pytest.mark.parametrize("a,b", [("keyword", "constant"), ("keyword", "function"), ("function", "constant"),
+                                 ("type", "special"), ("keyword", "type")])
+def test_adjacent_code_roles_stay_apart(a, b):
+    # Theme 2 ("Pontual", 2026-12-08) moved constants off yellow: amber keywords and yellow constants were 8° apart.
+    s = PALETTE.semantic
+    assert contrast.hue_distance(s[a], s[b]) >= 25 or contrast.ratio(s[a], s[b]) >= 1.6
