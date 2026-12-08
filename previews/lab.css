@@ -126,3 +126,16 @@ td.fail { color: var(--s-warning); }
 dialog { background: var(--s-bg_alt); color: var(--s-fg); border: 1px solid var(--s-border); border-radius: 10px; width: min(720px, calc(100vw - 32px)); }
 dialog::backdrop { background: #000a; }
 dialog textarea { width: 100%; background: var(--s-bg); color: var(--s-fg); border: 1px solid var(--s-border); border-radius: 6px; padding: 10px; font-size: 12px; margin: 8px 0 12px; }
+
+/* Get it */
+a.button { display: inline-block; font: 500 14px var(--sans); color: var(--s-fg); background: var(--s-bg_alt);
+  border: 1px solid var(--s-border); border-radius: 6px; padding: 8px 14px; text-decoration: none; }
+a.button:hover { border-color: var(--s-fg_muted); }
+.get { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); }
+.get > * { min-width: 0; }
+.get article { background: var(--s-bg_alt); border: 1px solid var(--s-border); border-radius: 8px; padding: 14px 16px; }
+.get h3 { margin: 0 0 8px; color: var(--s-fg); font-size: 15px; }
+.get pre { margin: 0 0 10px; font-size: 12.5px; color: var(--s-fg); white-space: pre; overflow-x: auto; }
+.get a { font: 13px var(--mono); }
+.get .files { display: flex; gap: 14px; flex-wrap: wrap; }
+.get-all { margin-top: 14px; }

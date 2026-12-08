@@ -7,6 +7,8 @@ A theme generator. `palette.toml` → `scripts/build.py` (Jinja2 templates in `t
 2. `uv run python scripts/build.py`, then `uv run pytest -q -rs`. Both must be green before a commit; CI runs `build.py --check` and the same tests.
 3. For a color change, open `previews/index.html` and look at it. The tests prove contrast, not taste.
 
+`previews/` is also the public site: `.github/workflows/pages.yml` publishes it with `themes/` beside it on every push to `main`. Its text is English and public, so keep personal details (profile names, paths, accounts) out of the fixtures.
+
 ## Palette rules
 - Templates name **semantic roles** (`s.keyword`, `s.error`); only `[semantic]` names primitives. A new role goes in `REQUIRED_SEMANTIC` in `rosso_notte/palette.py`.
 - Red is the signature, used sparingly: accent, cursor, functions, errors. Amber carries commands and keywords; SQL follows its own `[sql]` variant instead. Backgrounds stay neutral charcoal: no blue tint, no pastel, no gradients.

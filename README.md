@@ -2,6 +2,8 @@
 
 A dark theme with one palette and generated configs for terminals, editors and AI agents. Charcoal background, ivory text, a sports-car red used as a signature rather than a wash, and amber as the warm counterpoint.
 
+**Preview, downloads and a live color editor: https://joaovitorclark.github.io/rosso-notte/**
+
 Status: **0.1.0, experimental.** Colors may still change.
 
 ## How it works
@@ -33,7 +35,7 @@ palette.toml ──► scripts/build.py ──► themes/<target>/…   (committ
 
 ## Visual lab
 
-Open `previews/index.html` in a browser. It is a static page, so it needs no server. It shows:
+The lab is the [project site](https://joaovitorclark.github.io/rosso-notte/); locally, open `previews/index.html` (no server needed). It shows:
 
 - the palette;
 - SQL, Python/PySpark, dbt, Bash, YAML, JSON, TOML and Markdown samples;

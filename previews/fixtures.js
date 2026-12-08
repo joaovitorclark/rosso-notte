@@ -3,18 +3,18 @@
 // t type, v variable, p special, o operator, cmd command, sk/sf/se SQL keyword/function/entity,
 // a0–a15 ANSI slots, b bold, h heading, lnk link, sel selection, match search match.
 window.FIXTURES = {
-  sql: `⟦c|-- Receita por cliente nos últimos 90 dias⟧
-⟦sk|WITH⟧ recentes ⟦sk|AS⟧ (
-    ⟦sk|SELECT⟧ customer_id, ⟦sf|SUM⟧(amount) ⟦sk|AS⟧ receita, ⟦sf|COUNT⟧(*) ⟦sk|AS⟧ pedidos
+  sql: `⟦c|-- Revenue per customer over the last 90 days⟧
+⟦sk|WITH⟧ recent ⟦sk|AS⟧ (
+    ⟦sk|SELECT⟧ customer_id, ⟦sf|SUM⟧(amount) ⟦sk|AS⟧ revenue, ⟦sf|COUNT⟧(*) ⟦sk|AS⟧ orders
     ⟦sk|FROM⟧ ⟦se|analytics.orders⟧
     ⟦sk|WHERE⟧ created_at >= ⟦sf|DATEADD⟧(⟦s|'day'⟧, ⟦n|-90⟧, ⟦sf|CURRENT_DATE⟧)
       ⟦sk|AND⟧ status ⟦sk|NOT IN⟧ (⟦s|'cancelled'⟧, ⟦s|'refunded'⟧)
     ⟦sk|GROUP BY⟧ customer_id
 )
-⟦sk|SELECT⟧ c.name, r.receita, ⟦sf|ROUND⟧(r.receita / ⟦sf|NULLIF⟧(r.pedidos, ⟦n|0⟧), ⟦n|2⟧) ⟦sk|AS⟧ ticket
-⟦sk|FROM⟧ recentes r
+⟦sk|SELECT⟧ c.name, r.revenue, ⟦sf|ROUND⟧(r.revenue / ⟦sf|NULLIF⟧(r.orders, ⟦n|0⟧), ⟦n|2⟧) ⟦sk|AS⟧ ticket
+⟦sk|FROM⟧ recent r
 ⟦sk|LEFT JOIN⟧ ⟦se|analytics.customers⟧ c ⟦sk|ON⟧ c.id = r.customer_id
-⟦sk|ORDER BY⟧ r.receita ⟦sk|DESC⟧
+⟦sk|ORDER BY⟧ r.revenue ⟦sk|DESC⟧
 ⟦sk|LIMIT⟧ ⟦n|20⟧;`,
 
   python: `⟦k|from⟧ pyspark.sql ⟦k|import⟧ ⟦t|SparkSession⟧, functions ⟦k|as⟧ F
@@ -26,15 +26,15 @@ window.FIXTURES = {
     total: ⟦t|float⟧ = ⟦n|0.0⟧
 
 ⟦k|def⟧ ⟦f|carregar⟧(spark: ⟦t|SparkSession⟧, origem: ⟦t|Path⟧) -> ⟦t|DataFrame⟧:
-    ⟦s|"""Lê os extratos e normaliza as datas."""⟧
+    ⟦s|"""Read the statements and normalize the dates."""⟧
     df = spark.read.⟦f|parquet⟧(⟦t|str⟧(origem))
     ⟦k|return⟧ (
-        df.⟦f|withColumn⟧(⟦s|"data"⟧, F.⟦f|to_date⟧(⟦s|"data"⟧, ⟦s|"dd/MM/yyyy"⟧))
-          .⟦f|filter⟧(F.⟦f|col⟧(⟦s|"valor"⟧) != ⟦n|0⟧)  ⟦c|# remove estornos zerados⟧
+        df.⟦f|withColumn⟧(⟦s|"date"⟧, F.⟦f|to_date⟧(⟦s|"date"⟧, ⟦s|"dd/MM/yyyy"⟧))
+          .⟦f|filter⟧(F.⟦f|col⟧(⟦s|"amount"⟧) != ⟦n|0⟧)  ⟦c|# drop zero-value reversals⟧
     )
 
 ⟦k|if⟧ __name__ == ⟦s|"__main__"⟧:
-    ⟦f|print⟧(⟦s|f"⟧⟦p|{⟧len(rows)⟦p|}⟧⟦s| linhas\\n"⟧)`,
+    ⟦f|print⟧(⟦s|f"⟧⟦p|{⟧len(rows)⟦p|}⟧⟦s| rows\\n"⟧)`,
 
   dbt: `⟦p|{{⟧ ⟦f|config⟧(materialized=⟦s|'incremental'⟧, unique_key=⟦s|'order_id'⟧) ⟦p|}}⟧
 
@@ -63,7 +63,7 @@ window.FIXTURES = {
 ⟦t|version⟧: ⟦n|2⟧
 ⟦t|models⟧:
   - ⟦t|name⟧: ⟦s|stg_orders⟧
-    ⟦t|description⟧: ⟦s|"Pedidos limpos, um por linha"⟧
+    ⟦t|description⟧: ⟦s|"Clean orders, one per row"⟧
     ⟦t|columns⟧:
       - ⟦t|name⟧: ⟦s|order_id⟧
         ⟦t|tests⟧: [⟦s|unique⟧, ⟦s|not_null⟧]
@@ -95,17 +95,17 @@ window.FIXTURES = {
 
   markdown: `⟦h|# Rosso Notte⟧
 
-Tema escuro com ⟦b|vermelho como assinatura⟧, não como cor dominante.
+A dark theme with ⟦b|red as a signature⟧, not a wash.
 
-⟦h|## Instalação⟧
+⟦h|## Install⟧
 
-⟦k|-⟧ Ghostty: copie para ⟦cmd|\`~/.config/ghostty/themes/\`⟧
-⟦k|-⟧ Veja o ⟦lnk|relatório de contraste⟧ antes de mudar cores.
+⟦k|-⟧ Ghostty: copy to ⟦cmd|\`~/.config/ghostty/themes/\`⟧
+⟦k|-⟧ Read the ⟦lnk|contrast report⟧ before changing colors.
 
 ⟦c|> Gerado a partir de palette.toml.⟧`,
 };
 
-window.TERMINAL = `⟦a2|jv⟧ ⟦a8|in⟧ ⟦b|⟦a3|~/www/rosso-notte⟧⟧ ⟦a8|on⟧ ⟦a5| main⟧ ⟦a3|[!?]⟧
+window.TERMINAL = `⟦a2|you⟧ ⟦a8|in⟧ ⟦b|⟦a3|~/src/rosso-notte⟧⟧ ⟦a8|on⟧ ⟦a5| main⟧ ⟦a3|[!?]⟧
 ⟦a2|❯⟧ ⟦cmd|eza⟧ -l
 ⟦a4|drwxr-xr-x⟧  ⟦a3|-⟧ ⟦b|⟦a4|previews⟧⟧
 ⟦a4|drwxr-xr-x⟧  ⟦a3|-⟧ ⟦b|⟦a4|themes⟧⟧

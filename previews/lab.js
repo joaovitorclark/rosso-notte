@@ -1,5 +1,5 @@
 // Rosso Notte Lab. Reads window.ROSSO_NOTTE (palette.js) and FIXTURES (fixtures.js).
-// Edits live in memory only; "Exportar TOML" produces a palette.toml to paste back.
+// Edits live in memory only; "Export TOML" produces a palette.toml to paste back.
 (() => {
   const DEFAULT = window.ROSSO_NOTTE;
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -90,7 +90,7 @@
     $("sql-default").textContent = state.sql.default;
     const cards = Object.entries(state.sql.variants).map(([name, v]) => {
       const card = document.createElement("div"); card.className = "variant"; card.dataset.variant = name;
-      const h = document.createElement("h3"); h.textContent = name + (name === state.sql.default ? " · padrão" : "");
+      const h = document.createElement("h3"); h.textContent = name + (name === state.sql.default ? " · default" : "");
       const p = document.createElement("p"); p.textContent = v.label;
       const pre = document.createElement("pre"); pre.className = "code"; render(pre, FIXTURES.sql);
       card.append(h, p, pre);
@@ -122,16 +122,16 @@
     const el = $("agent");
     el.replaceChildren();
     const row = (cls, src) => { const d = document.createElement("div"); d.className = "row " + (cls || ""); render(d, src); el.appendChild(d); return d; };
-    row("you", "⟦k|›⟧ revise o palette.toml e rode os testes");
-    row("", "⟦f|⏺⟧ Vou rodar a build e os testes.");
+    row("you", "⟦k|›⟧ review palette.toml and run the tests");
+    row("", "⟦f|⏺⟧ I'll run the build and the tests.");
     row("", "⟦f|⏺⟧ ⟦b|Bash⟧(⟦cmd|uv run pytest -q⟧)\n  ⟦o|⎿⟧ ⟦s|✓ 11 passed⟧ in 0.4s");
-    row("", "⟦f|⏺⟧ ⟦b|Update⟧(palette.toml)\n  ⟦o|⎿⟧ ⟦s|+1⟧ ⟦f|−1⟧ linha");
-    const perm = row("perm", "⟦k|Permitir⟧ ⟦cmd|git push origin feat/palette⟧?\n  ⟦k|❯ 1. Sim⟧   2. Sim, e não perguntar de novo   3. Não");
+    row("", "⟦f|⏺⟧ ⟦b|Update⟧(palette.toml)\n  ⟦o|⎿⟧ ⟦s|+1⟧ ⟦f|−1⟧ line");
+    const perm = row("perm", "⟦k|Allow⟧ ⟦cmd|git push origin feat/palette⟧?\n  ⟦k|❯ 1. Yes⟧   2. Yes, and don't ask again   3. No");
     perm.style.borderColor = sem.keyword;
-    row("", "⟦t|⏸ plan mode on⟧  ⟦p|⏵⏵ auto-accept edits on⟧  ⟦c|(shift+tab para alternar)⟧");
+    row("", "⟦t|⏸ plan mode on⟧  ⟦p|⏵⏵ auto-accept edits on⟧  ⟦c|(shift+tab to cycle)⟧");
     const prompt = row("prompt", "⟦o|>⟧ /re");
     const menu = document.createElement("div"); menu.className = "menu";
-    for (const [cmd, desc, active] of [["/review", "revisar o diff atual", true], ["/resume", "retomar uma conversa"], ["/rewind", "voltar a um ponto anterior"]]) {
+    for (const [cmd, desc, active] of [["/review", "review the current diff", true], ["/resume", "resume a conversation"], ["/rewind", "rewind to an earlier point"]]) {
       const d = document.createElement("div"); if (active) d.className = "active";
       const a = document.createElement("span"); a.textContent = cmd;
       const b = document.createElement("span"); b.textContent = desc; b.style.color = sem.fg_muted;
@@ -140,28 +140,26 @@
     prompt.appendChild(menu);
     row("prompt bash", "⟦cmd|!⟧ ⟦cmd|git status -s⟧");
     const st = document.createElement("div"); st.className = "status";
-    for (const [label, color] of [["SUBSCRIPTION", "#8FAF85"], ["KPA", "#C29DBB"], ["AIBEE", "#E5C580"], ["API", "#7F9DB5"]]) {
-      const b = document.createElement("span"); b.className = "badge"; b.textContent = label;
-      b.style.background = color; b.style.marginRight = "6px"; st.appendChild(b);
-    }
-    st.appendChild(document.createTextNode(" Opus 5.5 | rosso-notte | $0.0421 — selos da barra de status (perfis)"));
+    const b = document.createElement("span"); b.className = "badge"; b.textContent = "Opus 5.5";
+    b.style.background = "var(--s-accent)"; b.style.marginRight = "6px"; st.appendChild(b);
+    st.appendChild(document.createTextNode(" rosso-notte · main · ctx 18%"));
     el.appendChild(st);
   }
 
   // ── states
   function renderStates() {
     const items = [
-      ["✗", "error", "Erro: build falhou em templates/vscode"],
-      ["!", "warning", "Aviso: comentário abaixo de 4,5 em surface"],
-      ["✓", "success", "Sucesso: 17 arquivos atualizados"],
-      ["i", "info", "Info: 3 variantes SQL disponíveis"],
+      ["✗", "error", "Error: build failed in templates/vscode"],
+      ["!", "warning", "Warning: comment below 4.5 on surface"],
+      ["✓", "success", "Success: 17 files updated"],
+      ["i", "info", "Info: 3 SQL variants available"],
     ].map(([sym, tok, text]) => {
       const d = document.createElement("div"); d.className = "state"; d.style.borderColor = `var(--s-${tok})`;
       const s = document.createElement("span"); s.className = "sym"; s.textContent = sym; s.style.color = `var(--s-${tok})`;
       d.append(s, document.createTextNode(text)); return d;
     });
     const sel = document.createElement("div"); sel.className = "state";
-    render(sel, "Seleção: ⟦sel|texto selecionado⟧ · Busca: ⟦match|receita⟧ · ⟦c|# comentário⟧");
+    render(sel, "Selection: ⟦sel|selected text⟧ · Search: ⟦match|revenue⟧ · ⟦c|# comment⟧");
     $("states").replaceChildren(...items, sel);
   }
 
@@ -176,7 +174,7 @@
     const tokens = ["fg", "comment", "keyword", "function", "string", "constant", "type", "special", "link", "success", "warning", "error"];
     const grounds = [["bg", "background"], ["bg_alt", "surface"], ["bg_selection", "selection"]];
     const t = $("contrast"); t.replaceChildren();
-    const head = t.insertRow(); ["token", "cor", ...grounds.map((g) => g[1])].forEach((h) => { const th = document.createElement("th"); th.textContent = h; head.appendChild(th); });
+    const head = t.insertRow(); ["token", "color", ...grounds.map((g) => g[1])].forEach((h) => { const th = document.createElement("th"); th.textContent = h; head.appendChild(th); });
     for (const tok of tokens) {
       const r = t.insertRow();
       const name = r.insertCell(); name.textContent = tok; name.style.color = sem[tok];
@@ -219,4 +217,8 @@
     applyVars();
   }
   renderAll();
+
+  // Download links: the published site serves themes/ beside this page; a local clone keeps it one level up.
+  const base = location.pathname.includes("/previews/") ? "../" : "";
+  document.querySelectorAll("a[data-file]").forEach((a) => { a.href = base + a.dataset.file; });
 })();
