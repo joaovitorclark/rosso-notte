@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 2,
+  "id": "{{ meta.slug }}",
+  "name": "{{ meta.name }}",
+  "version": "{{ meta.version }}",
+  "description": "Charcoal, ivory and a sports-car red signature, with an amber counterpoint. App theme and matching ANSI terminal palette.",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.246" },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      { "id": "{{ meta.slug }}", "title": "{{ meta.name }}", "path": "themes/dark.json" }
+    ],
+    "terminalThemes": [
+      { "id": "{{ meta.slug }}", "title": "{{ meta.name }}", "path": "terminal/dark.json" }
+    ]
+  }
+}

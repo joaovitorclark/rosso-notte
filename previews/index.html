@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosso Notte Lab</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1><span class="mark" aria-hidden="true"></span>Rosso Notte <small id="version"></small></h1>
+    <p class="lede">Laboratório visual. As edições ficam só nesta página: nada é gravado em disco. Exporte o TOML e cole no <code>palette.toml</code>.</p>
+  </div>
+  <div class="actions">
+    <button id="reset" type="button">Restaurar padrão</button>
+    <button id="export" type="button" class="primary">Exportar TOML</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="h-palette">
+    <h2 id="h-palette">Paleta</h2>
+    <p class="note">Primitivas. Cada papel semântico (keyword, function…) aponta pra uma delas; editar uma cor atualiza todos os papéis que a usam.</p>
+    <div id="swatches" class="swatches"></div>
+    <h3>ANSI (16 slots)</h3>
+    <div id="ansi" class="swatches ansi"></div>
+  </section>
+
+  <section aria-labelledby="h-sql">
+    <h2 id="h-sql">SQL: as três variantes</h2>
+    <p class="note">A mesma query. Ainda não há variante escolhida: a build usa <strong id="sql-default"></strong> como padrão, e as três estão na extensão do VS Code/Cursor pra comparar de verdade.</p>
+    <div id="sql-compare" class="grid3"></div>
+  </section>
+
+  <section aria-labelledby="h-editor">
+    <h2 id="h-editor">Editor</h2>
+    <p class="note">Tokens simulados à mão (fixtures), não um parser real. O que cada editor consegue distinguir está no README.</p>
+    <div class="tabs" role="tablist" id="lang-tabs"></div>
+    <pre class="code" id="editor"></pre>
+  </section>
+
+  <section aria-labelledby="h-term">
+    <h2 id="h-term">Terminal</h2>
+    <div class="grid2">
+      <pre class="term" id="terminal"></pre>
+      <pre class="term" id="diff"></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-agent">
+    <h2 id="h-agent">Agente de IA</h2>
+    <p class="note">Simulação do Claude Code com o tema <code>rosso-notte.json</code>. Os blocos de código do Claude não seguem o tema (limitação do próprio Claude Code).</p>
+    <div class="agent" id="agent"></div>
+  </section>
+
+  <section aria-labelledby="h-states">
+    <h2 id="h-states">Estados</h2>
+    <div class="states" id="states"></div>
+  </section>
+
+  <section aria-labelledby="h-contrast">
+    <h2 id="h-contrast">Contraste (WCAG)</h2>
+    <p class="note">Recalculado a cada edição. AA pede 4,5 para texto normal.</p>
+    <div class="table-wrap"><table id="contrast"></table></div>
+  </section>
+</main>
+
+<dialog id="export-dialog">
+  <form method="dialog">
+    <h2>palette.toml</h2>
+    <textarea id="export-text" readonly rows="18"></textarea>
+    <div class="actions">
+      <button type="button" id="copy">Copiar</button>
+      <button type="button" id="download">Baixar</button>
+      <button value="close" class="primary">Fechar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="palette.js"></script>
+<script src="fixtures.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

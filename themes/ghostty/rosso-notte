@@ -1,0 +1,24 @@
+# Rosso Notte 0.1.0 — Ghostty theme. Generated from palette.toml; do not edit.
+# Install: copy to ~/.config/ghostty/themes/rosso-notte, then set `theme = rosso-notte`.
+background = #151515
+foreground = #EAE4D9
+cursor-color = #E26060
+cursor-text = #151515
+selection-background = #39312C
+selection-foreground = #EAE4D9
+palette = 0=#222222
+palette = 1=#E26060
+palette = 2=#8FAF85
+palette = 3=#D9A05B
+palette = 4=#7F9DB5
+palette = 5=#C29DBB
+palette = 6=#8BBFB2
+palette = 7=#EAE4D9
+palette = 8=#8E8A85
+palette = 9=#FF7272
+palette = 10=#B4CF9E
+palette = 11=#E5C580
+palette = 12=#A3BED2
+palette = 13=#DDB8D5
+palette = 14=#B0DDD0
+palette = 15=#FFF8ED

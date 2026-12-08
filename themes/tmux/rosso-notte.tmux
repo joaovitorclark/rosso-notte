@@ -1,0 +1,20 @@
+# Rosso Notte 0.1.0 — tmux theme. Generated from palette.toml; do not edit.
+# Use: `source-file ~/.config/tmux/rosso-notte.tmux` in ~/.tmux.conf, in place of a theme plugin.
+set -g status-style "bg=#222222,fg=#8E8A85"
+set -g status-left "#[bg=#E26060,fg=#151515,bold] #S #[bg=#222222,fg=#8E8A85] "
+set -g status-left-length 30
+set -g status-right "#[fg=#8E8A85]%H:%M #[fg=#5E5A55]│ #[fg=#D9A05B]#h "
+set -g window-status-format " #I #W "
+set -g window-status-style "fg=#8E8A85"
+set -g window-status-current-format "#[fg=#E26060,bold] #I #[fg=#EAE4D9]#W "
+set -g window-status-separator ""
+set -g pane-border-style "fg=#2E2B28"
+set -g pane-active-border-style "fg=#E26060"
+set -g message-style "bg=#222222,fg=#D9A05B"
+set -g message-command-style "bg=#222222,fg=#D9A05B"
+set -g mode-style "bg=#39312C,fg=#EAE4D9"
+set -g display-panes-active-colour "#E26060"
+set -g display-panes-colour "#8E8A85"
+set -g clock-mode-colour "#E26060"
+set -g copy-mode-match-style "bg=#39312C,fg=#E5C580"
+set -g copy-mode-current-match-style "bg=#D9A05B,fg=#151515"

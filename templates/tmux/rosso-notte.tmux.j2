@@ -1,0 +1,20 @@
+# {{ meta.name }} {{ meta.version }} — tmux theme. Generated from palette.toml; do not edit.
+# Use: `source-file ~/.config/tmux/rosso-notte.tmux` in ~/.tmux.conf, in place of a theme plugin.
+set -g status-style "bg={{ s.bg_alt }},fg={{ s.fg_muted }}"
+set -g status-left "#[bg={{ s.accent }},fg={{ s.bg }},bold] #S #[bg={{ s.bg_alt }},fg={{ s.fg_muted }}] "
+set -g status-left-length 30
+set -g status-right "#[fg={{ s.fg_muted }}]%H:%M #[fg={{ p.subtle }}]│ #[fg={{ s.keyword }}]#h "
+set -g window-status-format " #I #W "
+set -g window-status-style "fg={{ s.fg_muted }}"
+set -g window-status-current-format "#[fg={{ s.accent }},bold] #I #[fg={{ s.fg }}]#W "
+set -g window-status-separator ""
+set -g pane-border-style "fg={{ s.border }}"
+set -g pane-active-border-style "fg={{ s.accent }}"
+set -g message-style "bg={{ s.bg_alt }},fg={{ s.keyword }}"
+set -g message-command-style "bg={{ s.bg_alt }},fg={{ s.keyword }}"
+set -g mode-style "bg={{ s.bg_selection }},fg={{ s.fg }}"
+set -g display-panes-active-colour "{{ s.accent }}"
+set -g display-panes-colour "{{ s.fg_muted }}"
+set -g clock-mode-colour "{{ s.accent }}"
+set -g copy-mode-match-style "bg={{ s.bg_selection }},fg={{ s.warning }}"
+set -g copy-mode-current-match-style "bg={{ s.keyword }},fg={{ s.bg }}"

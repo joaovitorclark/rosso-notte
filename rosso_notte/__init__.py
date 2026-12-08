@@ -1,0 +1,1 @@
+"""Rosso Notte theme generator."""

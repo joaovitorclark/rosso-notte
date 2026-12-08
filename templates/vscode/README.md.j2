@@ -1,0 +1,16 @@
+# {{ meta.name }} for VS Code and Cursor
+
+Generated from `palette.toml`; do not edit. One extension, three entries that differ only in SQL:
+
+| Theme | SQL |
+|---|---|
+{% for name, v in sql_variants | dictsort %}
+| {{ meta.name }}{% if name != 'heritage' %} (SQL {{ name | capitalize }}){% endif %} | {{ v.label }} |
+{% endfor %}
+
+Install without packaging (a symlink, so a rebuild updates the editor on reload):
+```sh
+ln -s "$PWD" ~/.vscode/extensions/rosso-notte.rosso-notte-{{ meta.version }}
+ln -s "$PWD" ~/.cursor/extensions/rosso-notte.rosso-notte-{{ meta.version }}
+```
+Reload the window, then Preferences → Color Theme.

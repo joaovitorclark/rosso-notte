@@ -1,0 +1,36 @@
+# Rosso Notte 0.1.0 — Starship palette fragment. Generated; do not edit.
+# Merge into ~/.config/starship.toml: copy the `palette` line to the top level and the
+# [palettes.rosso_notte] table anywhere. The module styles below are suggestions: copy the
+# ones you want; your own `format` strings keep working because they only name colors.
+palette = "rosso_notte"
+
+[palettes.rosso_notte]
+fg = "#EAE4D9"
+muted = "#8E8A85"
+subtle = "#5E5A55"
+accent = "#E26060"
+amber = "#D9A05B"
+green = "#8FAF85"
+yellow = "#E5C580"
+teal = "#79B5AC"
+steel = "#7F9DB5"
+purple = "#C29DBB"
+red = "#E26060"
+
+[directory]
+style = "bold amber"
+
+[git_branch]
+style = "purple"
+
+[git_status]
+style = "yellow"
+
+[cmd_duration]
+style = "muted"
+
+# Success and error differ in symbol as well as color.
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[✗](bold accent)"
+vimcmd_symbol = "[❮](bold teal)"

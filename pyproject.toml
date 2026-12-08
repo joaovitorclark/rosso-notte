@@ -1,0 +1,15 @@
+[project]
+name = "rosso-notte"
+version = "0.1.0"
+description = "Rosso Notte: a dark theme with one palette and generated configs for terminals, editors and AI agents."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["jinja2>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyyaml>=6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,11 @@
+# {{ meta.name }} {{ meta.version }} — Ghostty theme. Generated from palette.toml; do not edit.
+# Install: copy to ~/.config/ghostty/themes/rosso-notte, then set `theme = rosso-notte`.
+background = {{ s.bg }}
+foreground = {{ s.fg }}
+cursor-color = {{ s.cursor }}
+cursor-text = {{ s.bg }}
+selection-background = {{ s.bg_selection }}
+selection-foreground = {{ s.fg }}
+{% for color in ansi_list %}
+palette = {{ loop.index0 }}={{ color }}
+{% endfor %}

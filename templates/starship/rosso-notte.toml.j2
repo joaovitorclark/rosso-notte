@@ -1,0 +1,36 @@
+# {{ meta.name }} {{ meta.version }} — Starship palette fragment. Generated; do not edit.
+# Merge into ~/.config/starship.toml: copy the `palette` line to the top level and the
+# [palettes.rosso_notte] table anywhere. The module styles below are suggestions: copy the
+# ones you want; your own `format` strings keep working because they only name colors.
+palette = "rosso_notte"
+
+[palettes.rosso_notte]
+fg = "{{ s.fg }}"
+muted = "{{ s.fg_muted }}"
+subtle = "{{ p.subtle }}"
+accent = "{{ s.accent }}"
+amber = "{{ p.amber }}"
+green = "{{ p.green }}"
+yellow = "{{ p.yellow }}"
+teal = "{{ p.teal }}"
+steel = "{{ p.steel }}"
+purple = "{{ p.purple }}"
+red = "{{ p.red }}"
+
+[directory]
+style = "bold amber"
+
+[git_branch]
+style = "purple"
+
+[git_status]
+style = "yellow"
+
+[cmd_duration]
+style = "muted"
+
+# Success and error differ in symbol as well as color.
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[✗](bold accent)"
+vimcmd_symbol = "[❮](bold teal)"

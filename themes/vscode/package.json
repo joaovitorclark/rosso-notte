@@ -1,0 +1,33 @@
+{
+  "name": "rosso-notte",
+  "displayName": "Rosso Notte",
+  "description": "Charcoal, ivory and a sports-car red signature, with an amber counterpoint.",
+  "version": "0.1.0",
+  "publisher": "rosso-notte",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Rosso Notte",
+        "uiTheme": "vs-dark",
+        "path": "./themes/rosso-notte-heritage-color-theme.json"
+      },
+      {
+        "label": "Rosso Notte (SQL Original)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/rosso-notte-original-color-theme.json"
+      },
+      {
+        "label": "Rosso Notte (SQL Signature)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/rosso-notte-signature-color-theme.json"
+      }
+    ]
+  }
+}

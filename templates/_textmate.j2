@@ -1,0 +1,42 @@
+{# Shared TextMate tokenColors for VS Code/Cursor and Orca. `sql` is the active SQL variant. #}
+{% macro rule(name, scopes, color, style=None) -%}
+{"name": {{ name | tojson }}, "scope": {{ scopes | tojson }}, "settings": {"foreground": "{{ color }}"{% if style %}, "fontStyle": "{{ style }}"{% endif %}}}
+{%- endmacro %}
+{% macro token_colors(s, p, sql) -%}
+[
+  {{ rule("Comments", ["comment", "punctuation.definition.comment"], s.comment, "italic") }},
+  {{ rule("Keywords", ["keyword", "keyword.control", "storage.type", "storage.modifier", "keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python"], s.keyword) }},
+  {{ rule("Operators and punctuation", ["keyword.operator", "punctuation", "meta.brace"], p.foreground_dim) }},
+  {{ rule("Functions", ["entity.name.function", "support.function", "meta.function-call.generic", "variable.function"], s.function) }},
+  {{ rule("Strings", ["string", "punctuation.definition.string", "markup.inline.raw", "markup.raw"], s.string) }},
+  {{ rule("Escapes and regex", ["constant.character.escape", "string.regexp"], s.special) }},
+  {{ rule("Numbers", ["constant.numeric"], s.number) }},
+  {{ rule("Constants", ["constant", "support.constant", "variable.other.constant", "constant.language"], s.constant) }},
+  {{ rule("Types", ["entity.name.type", "entity.name.class", "entity.name.namespace", "entity.other.inherited-class", "support.type", "support.class", "storage.type.class"], s.type) }},
+  {{ rule("Variables", ["variable", "variable.parameter", "support.variable", "meta.definition.variable"], s.variable) }},
+  {{ rule("Self and language variables", ["variable.language", "variable.parameter.function.language.special"], s.special, "italic") }},
+  {{ rule("Decorators", ["meta.decorator", "entity.name.function.decorator", "punctuation.decorator"], s.special) }},
+  {{ rule("Properties and keys", ["support.type.property-name", "entity.other.attribute-name", "meta.object-literal.key", "variable.other.property"], s.type) }},
+  {{ rule("Tags", ["entity.name.tag"], s.keyword) }},
+  {{ rule("Shell commands", ["entity.name.command", "support.function.builtin.shell", "entity.name.function.call.shell"], s.command) }},
+  {{ rule("Shell variables", ["variable.other.normal.shell", "punctuation.definition.variable.shell"], s.special) }},
+  {{ rule("SQL keywords", ["keyword.other.DML.sql", "keyword.other.DDL.sql", "keyword.other.sql", "keyword.other.create.sql", "keyword.other.order.sql", "keyword.other.data-integrity.sql", "keyword.other.alias.sql", "keyword.other.LUW.sql", "keyword.other.authorization.sql", "keyword.operator.logical.sql", "keyword.operator.star.sql", "storage.type.sql"], sql.keyword) }},
+  {{ rule("SQL functions", ["support.function.aggregate.sql", "support.function.scalar.sql", "support.function.string.sql", "support.function.datetime.sql", "support.function.conversion.sql", "support.function.sql", "meta.function-call.sql"], sql.function) }},
+  {{ rule("SQL entities (tables, schemas)", ["constant.other.table-name.sql", "constant.other.database-name.sql", "entity.name.function.sql", "entity.name.table.sql"], sql.entity) }},
+  {{ rule("Jinja delimiters", ["punctuation.definition.tag.begin.jinja", "punctuation.definition.tag.end.jinja", "punctuation.section.embedded.begin.jinja", "punctuation.section.embedded.end.jinja", "meta.embedded.block.jinja punctuation"], s.special) }},
+  {{ rule("Jinja keywords", ["keyword.control.jinja", "keyword.control.jinja2", "keyword.other.jinja"], s.keyword) }},
+  {{ rule("Jinja functions (ref, source, config)", ["entity.name.function.jinja", "support.function.jinja", "variable.function.jinja"], s.function) }},
+  {{ rule("Markdown headings", ["markup.heading", "entity.name.section"], s.accent, "bold") }},
+  {{ rule("Markdown bold", ["markup.bold"], s.fg, "bold") }},
+  {{ rule("Markdown italic", ["markup.italic"], s.fg, "italic") }},
+  {{ rule("Markdown links", ["markup.underline.link", "string.other.link"], s.link, "underline") }},
+  {{ rule("Markdown quotes", ["markup.quote"], s.comment, "italic") }},
+  {{ rule("Markdown lists", ["punctuation.definition.list.begin.markdown"], s.keyword) }},
+  {{ rule("YAML/TOML keys", ["entity.name.tag.yaml", "support.type.property-name.toml", "support.type.property-name.json"], s.type) }},
+  {{ rule("TOML tables", ["entity.other.attribute-name.table.toml", "support.type.property-name.table.toml"], s.keyword) }},
+  {{ rule("Diff inserted", ["markup.inserted"], s.added) }},
+  {{ rule("Diff deleted", ["markup.deleted"], s.removed) }},
+  {{ rule("Diff changed", ["markup.changed"], s.modified) }},
+  {{ rule("Invalid", ["invalid"], s.error) }}
+]
+{%- endmacro %}

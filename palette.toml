@@ -1,0 +1,115 @@
+# Rosso Notte — single source of truth.
+# Primitives → semantic tokens → app templates. Edit here, then `uv run python scripts/build.py`.
+
+[meta]
+name = "Rosso Notte"
+slug = "rosso-notte"
+version = "0.1.0"
+variant = "dark"
+
+# Primitive colors. v0.1 adjusted two brief values for WCAG contrast on `surface`
+# (see CONTRAST.md): red #E05252 → #E26060, muted #8A8580 → #8E8A85.
+[palette]
+background = "#151515"
+surface = "#222222"
+selection = "#39312C"
+foreground = "#EAE4D9"
+muted = "#8E8A85"
+red = "#E26060"
+amber = "#D9A05B"
+green = "#8FAF85"
+yellow = "#E5C580"
+teal = "#79B5AC"
+steel = "#7F9DB5"
+purple = "#C29DBB"
+red_deep = "#3A1F1F"      # removed-line fill
+green_deep = "#1F2A1D"    # added-line fill
+border = "#2E2B28"
+subtle = "#5E5A55"        # faint text: hints, disabled
+surface_hover = "#2A2826"
+foreground_dim = "#B8B2A8"
+foreground_bright = "#F3EEE5"
+bright_red = "#FF7272"
+bright_yellow = "#F0D49A"
+bright_green = "#B4CF9E"
+brick = "#A34848"
+red_dim = "#2A1B1B"
+green_dim = "#1B2219"
+red_word = "#5A2A2A"
+green_word = "#2F4229"
+shade = "#101010"
+shade_deep = "#0B0B0B"
+
+# Semantic tokens: every value names a primitive.
+[semantic]
+bg = "background"
+bg_alt = "surface"
+bg_selection = "selection"
+fg = "foreground"
+fg_muted = "muted"
+border = "border"
+accent = "red"            # brand signature: cursor, active borders, agent badge
+cursor = "red"
+comment = "muted"
+keyword = "amber"         # keywords and commands
+command = "amber"         # shell commands, slash commands
+function = "red"
+string = "green"
+constant = "yellow"
+number = "yellow"
+type = "teal"
+variable = "foreground"
+special = "purple"        # decorators, Jinja delimiters, escapes
+link = "teal"
+success = "green"
+warning = "yellow"
+info = "teal"
+error = "red"
+added = "green"
+removed = "red"
+modified = "amber"
+added_bg = "green_deep"
+removed_bg = "red_deep"
+
+# ANSI slots are positions, not hue requirements. `blue` is steel and `cyan` teal so the
+# two stay apart (hue 207° vs 165°); there is no saturated blue.
+[ansi]
+black = "#222222"
+red = "#E26060"
+green = "#8FAF85"
+yellow = "#D9A05B"
+blue = "#7F9DB5"
+magenta = "#C29DBB"
+cyan = "#8BBFB2"
+white = "#EAE4D9"
+bright_black = "#8E8A85"
+bright_red = "#FF7272"
+bright_green = "#B4CF9E"
+bright_yellow = "#E5C580"
+bright_blue = "#A3BED2"
+bright_magenta = "#DDB8D5"
+bright_cyan = "#B0DDD0"
+bright_white = "#FFF8ED"
+
+# SQL is under review: one variant is built as the default theme, all three ship in the
+# VS Code extension and the lab for side-by-side comparison. Values name primitives.
+[sql]
+default = "heritage"
+
+[sql.variants.original]
+label = "Original — red keywords, amber functions"
+keyword = "red"
+function = "amber"
+entity = "foreground"
+
+[sql.variants.heritage]
+label = "Heritage — amber keywords, red functions"
+keyword = "amber"
+function = "red"
+entity = "foreground"
+
+[sql.variants.signature]
+label = "Signature — ivory keywords, amber functions, red entities"
+keyword = "foreground"
+function = "amber"
+entity = "red"

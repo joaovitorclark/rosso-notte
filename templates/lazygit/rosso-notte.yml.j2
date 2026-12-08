@@ -1,0 +1,16 @@
+# {{ meta.name }} {{ meta.version }} — lazygit theme. Generated from palette.toml; do not edit.
+# Merge the `gui.theme` block into ~/Library/Application Support/lazygit/config.yml (macOS).
+gui:
+  theme:
+    activeBorderColor: ["{{ s.accent }}", bold]
+    inactiveBorderColor: ["{{ p.subtle }}"]
+    searchingActiveBorderColor: ["{{ s.keyword }}", bold]
+    optionsTextColor: ["{{ s.info }}"]
+    selectedLineBgColor: ["{{ s.bg_selection }}"]
+    inactiveViewSelectedLineBgColor: ["{{ s.bg_alt }}"]
+    cherryPickedCommitFgColor: ["{{ s.bg }}"]
+    cherryPickedCommitBgColor: ["{{ s.special }}"]
+    markedBaseCommitFgColor: ["{{ s.bg }}"]
+    markedBaseCommitBgColor: ["{{ s.warning }}"]
+    unstagedChangesColor: ["{{ s.removed }}"]
+    defaultFgColor: ["{{ s.fg }}"]

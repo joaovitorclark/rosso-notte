@@ -1,0 +1,16 @@
+# Rosso Notte 0.1.0 — lazygit theme. Generated from palette.toml; do not edit.
+# Merge the `gui.theme` block into ~/Library/Application Support/lazygit/config.yml (macOS).
+gui:
+  theme:
+    activeBorderColor: ["#E26060", bold]
+    inactiveBorderColor: ["#5E5A55"]
+    searchingActiveBorderColor: ["#D9A05B", bold]
+    optionsTextColor: ["#79B5AC"]
+    selectedLineBgColor: ["#39312C"]
+    inactiveViewSelectedLineBgColor: ["#222222"]
+    cherryPickedCommitFgColor: ["#151515"]
+    cherryPickedCommitBgColor: ["#C29DBB"]
+    markedBaseCommitFgColor: ["#151515"]
+    markedBaseCommitBgColor: ["#E5C580"]
+    unstagedChangesColor: ["#E26060"]
+    defaultFgColor: ["#EAE4D9"]
