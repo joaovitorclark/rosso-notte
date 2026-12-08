@@ -116,7 +116,7 @@ window.ROSSO_NOTTE = {
     "bright_white": "#FFF8ED"
   },
   "sql": {
-    "default": "heritage",
+    "default": "original",
     "variants": {
       "original": {
         "name": "original",

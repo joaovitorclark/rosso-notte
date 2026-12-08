@@ -4,8 +4,8 @@ Generated from `palette.toml`; do not edit. One extension, three entries that di
 
 | Theme | SQL |
 |---|---|
-| Rosso Notte | Heritage — amber keywords, red functions |
-| Rosso Notte (SQL Original) | Original — red keywords, amber functions |
+| Rosso Notte (SQL Heritage) | Heritage — amber keywords, red functions |
+| Rosso Notte | Original — red keywords, amber functions |
 | Rosso Notte (SQL Signature) | Signature — ivory keywords, amber functions, red entities |
 
 Install without packaging (a symlink, so a rebuild updates the editor on reload):

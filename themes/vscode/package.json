@@ -14,12 +14,12 @@
   "contributes": {
     "themes": [
       {
-        "label": "Rosso Notte",
+        "label": "Rosso Notte (SQL Heritage)",
         "uiTheme": "vs-dark",
         "path": "./themes/rosso-notte-heritage-color-theme.json"
       },
       {
-        "label": "Rosso Notte (SQL Original)",
+        "label": "Rosso Notte",
         "uiTheme": "vs-dark",
         "path": "./themes/rosso-notte-original-color-theme.json"
       },

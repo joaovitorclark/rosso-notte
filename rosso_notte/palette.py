@@ -52,6 +52,7 @@ class Palette:
             "ansi_list": [self.ansi[k] for k in ANSI_SLOTS],
             "sql": self.sql,
             "sql_variants": self.sql_variants,
+            "sql_default": self.sql_default,
         }
 
 

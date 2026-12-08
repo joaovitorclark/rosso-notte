@@ -2,7 +2,7 @@
 
 A dark theme with one palette and generated configs for terminals, editors and AI agents. Charcoal background, ivory text, a sports-car red used as a signature rather than a wash, and amber as the warm counterpoint.
 
-Status: **0.1.0, experimental.** Colors may still change; the SQL variant is not final.
+Status: **0.1.0, experimental.** Colors may still change.
 
 ## How it works
 
@@ -46,15 +46,15 @@ You can edit any color; the edits stay in the page. **Export TOML** gives you a 
 
 ## SQL variants
 
-SQL gets three variants; the choice is still open:
+SQL gets three variants. `original` is the chosen default:
 
 | Variant | Keywords | Functions | Tables/columns |
 |---|---|---|---|
-| `heritage` (default) | amber | red | ivory |
-| `original` | red | amber | ivory |
+| `original` (default) | red | amber | ivory |
+| `heritage` | amber | red | ivory |
 | `signature` | ivory | amber | red |
 
-`[sql] default` picks the variant the other targets use. VS Code and Cursor get all three as separate themes.
+`[sql] default` picks the variant the other targets use. VS Code and Cursor get all three as separate themes; the default one is plain **Rosso Notte**.
 
 ## Install
 

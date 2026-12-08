@@ -268,7 +268,7 @@
         "storage.type.sql"
       ],
       "settings": {
-        "foreground": "#D9A05B"
+        "foreground": "#E26060"
       }
     },
     {
@@ -283,7 +283,7 @@
         "meta.function-call.sql"
       ],
       "settings": {
-        "foreground": "#E26060"
+        "foreground": "#D9A05B"
       }
     },
     {

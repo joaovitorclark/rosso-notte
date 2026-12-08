@@ -1,6 +1,6 @@
 {% import "_textmate.j2" as tm %}
 {
-  "name": "{{ meta.name }}{% if variant != 'heritage' %} (SQL {{ variant | capitalize }}){% endif %}",
+  "name": "{{ meta.name }}{% if variant != sql_default %} (SQL {{ variant | capitalize }}){% endif %}",
   "type": "dark",
   "semanticHighlighting": true,
   "colors": {

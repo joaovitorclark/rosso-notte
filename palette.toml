@@ -91,10 +91,10 @@ bright_magenta = "#DDB8D5"
 bright_cyan = "#B0DDD0"
 bright_white = "#FFF8ED"
 
-# SQL is under review: one variant is built as the default theme, all three ship in the
+# SQL: `default` (chosen: original) is built into every target; all three variants ship in the
 # VS Code extension and the lab for side-by-side comparison. Values name primitives.
 [sql]
-default = "heritage"
+default = "original"
 
 [sql.variants.original]
 label = "Original — red keywords, amber functions"

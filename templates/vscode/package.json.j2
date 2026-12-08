@@ -11,7 +11,7 @@
     "themes": [
 {% for name in sql_variants | sort %}
       {
-        "label": "{{ meta.name }}{% if name != 'heritage' %} (SQL {{ name | capitalize }}){% endif %}",
+        "label": "{{ meta.name }}{% if name != sql_default %} (SQL {{ name | capitalize }}){% endif %}",
         "uiTheme": "vs-dark",
         "path": "./themes/{{ meta.slug }}-{{ name }}-color-theme.json"
       }{% if not loop.last %},{% endif %}

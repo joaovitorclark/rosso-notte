@@ -9,12 +9,12 @@ A theme generator. `palette.toml` → `scripts/build.py` (Jinja2 templates in `t
 
 ## Palette rules
 - Templates name **semantic roles** (`s.keyword`, `s.error`); only `[semantic]` names primitives. A new role goes in `REQUIRED_SEMANTIC` in `rosso_notte/palette.py`.
-- Red is the signature, used sparingly: accent, cursor, functions, errors. Amber carries commands and keywords. Backgrounds stay neutral charcoal: no blue tint, no pastel, no gradients.
+- Red is the signature, used sparingly: accent, cursor, functions, errors. Amber carries commands and keywords; SQL follows its own `[sql]` variant instead. Backgrounds stay neutral charcoal: no blue tint, no pastel, no gradients.
 - Text roles hold 4.5:1 on `bg` and `bg_alt` (`tests/test_contrast.py`). When a color fails, adjust the color; record any deliberate exception in `CONTRAST.md`'s generator text.
 - Red and green are close in luminance: any state this repo colors (prompt success/error, diffs) also carries a symbol.
 
 ## Decisions the user owns
-- The SQL variant (`[sql] default`): `heritage` is a working default, not an approved choice. Present variants side by side in the lab; leave the default as is until the user picks.
+- The SQL variant (`[sql] default`): the user chose `original` (red keywords, amber functions) on 2026-12-08. Changing it is the user's call; propose alternatives in the lab.
 - Publishing (VS Code Marketplace, Orca catalog), tags and pushes.
 - Anything that writes outside this repo: installing a theme, editing `~/.config`, `~/.claude`, editor extension folders, or running `chezmoi apply`.
 
